@@ -1,0 +1,37 @@
+function calculateAverage(scores) {
+  if (!scores || scores.length === 0) return null; // retourne null si pas de scores
+  return scores.reduce((acc, val) => acc + val, 0) / scores.length;
+}
+
+function evaluate(players) {
+  // calcul des moyennes pour joueurs actifs avec scores
+  const rankedPlayers = players
+    .filter(p => p.isActive && p.levelScores.length > 0)
+    .map(p => ({ name: p.name, avg: calculateAverage(p.levelScores) }));
+
+  //tri décroissant
+  rankedPlayers.sort((a, b) => b.avg - a.avg);
+
+  //attribution des ranks
+  rankedPlayers.forEach((p, i) => (p.rank = i + 1));
+
+  // construction du résultat final
+  return players.map(p => {
+    const found = rankedPlayers.find(r => r.name === p.name);
+    return {
+      name: p.name,
+      avg: found ? found.avg : null,
+      rank: found ? found.rank : null,
+      active: p.isActive
+    };
+  });
+}
+
+const players = [
+  { name: "Alice", isActive: true, levelScores: [50, 60, 80] },
+  { name: "Bob", isActive: false, levelScores: [90, 95, 100] },
+  { name: "Charlie", isActive: true, levelScores: [100] },
+  { name: "Dylan", isActive: true, levelScores: [] },
+];
+
+console.log(evaluate(players));

@@ -1,0 +1,36 @@
+function getTopUser(users, minScore) {
+  //calculer le score total filtré pour chaque utilisateur
+  const usersWithTotal = users
+    .map(user => ({
+      name: user.name,
+      totalScore: calculateFilteredScore(user.scores, minScore)
+    }))
+    .filter(user => user.totalScore > 0); //garder que ceux avec un total positif
+
+  // trier par score décroissant
+  usersWithTotal.sort((a, b) => b.totalScore - a.totalScore);
+
+  //retourner le nom du meilleur  utilisateur ou null
+  return usersWithTotal[0] ? usersWithTotal[0].name : null;
+}
+
+// calcul la somme des scores
+function calculateFilteredScore(scores, minScore) {
+  return scores.reduce((sum, score) => (score >= minScore ? sum + score : sum), 0);
+}
+
+//exemple d'appel avec affichage
+const users = [
+  { name: "Alice", scores: [50, 120, 300] },
+  { name: "Bob", scores: [90, 500] },
+  { name: "Charlie", scores: [30, 60] }
+];
+
+const minScore = 100;
+
+// affichage dans la console
+console.log("Top user (console display):", getTopUser(users, minScore));
+
+// bonus retourner le resulat 
+const topUser = getTopUser(users, minScore);
+console.log("Top user (returned value):", topUser);

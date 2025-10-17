@@ -1,0 +1,37 @@
+function filterProducts(products, minPrice, maxPrice, sortBy) {
+  //filtrer les produits avec un prix entre  minPrice et maxPrice
+  const filtered = products.filter(
+    (product) => product.price >= minPrice && product.price <= maxPrice
+  );
+
+  //trier les produits filtrés sans modifier le tableau
+  const sorted = [...filtered].sort((a, b) => {
+    if (sortBy === "name") {
+      // trier par nom
+      return a.name.localeCompare(b.name);
+    } else if (sortBy === "price") {
+      //trier par prix croisant 
+      return a.price - b.price;
+    } else {
+      // si le critere n'est pas connu ne pas trier
+      console.log("Sort mode non reconnu:", sortBy);
+      return 0;
+    }
+  });
+
+  // retourner la liste filtré et triée
+  return sorted;
+}
+
+const catalog = [
+  { name: "Sneakers", price: 80 },
+  { name: "Hat", price: 25 },
+  { name: "Watch", price: 120 },
+  { name: "Socks", price: 10 },
+];
+
+// appel de la fonction pour filtrer et trier
+const result = filterProducts(catalog, 20, 100, "price");
+
+// afficher résultat final
+console.log("Résultat final :", result);

@@ -1,0 +1,48 @@
+const input = "a3b2c4a1";
+
+console.log("Chaîne compressée :", input);
+
+let decompressed = "";
+for (let i = 0; i < input.length; i += 2) {
+  let letter = input[i];
+  let number = input[i + 1];
+  console.log("Lettre :", letter, "→", number, "fois");
+  decompressed += letter.repeat(number); // pour decompresser la chaine 
+}
+
+console.log("Chaîne décompressée :", decompressed);
+
+let freq = {};
+for (let i = 0; i < decompressed.length; i++) {
+  let char = decompressed[i];
+  if (freq[char]) {
+    freq[char]++;
+  } else {
+    freq[char] = 1; // pour compter combien de fois chaque lettre apparait 
+  }
+}
+
+console.log("Fréquences des lettres :", freq);
+
+let mostFrequent = "";
+let max = 0;
+for (let letter in freq) {
+  if (freq[letter] > max) {
+    max = freq[letter];
+    mostFrequent = letter; // pour trouver la lettre qui revient le plus 
+  }
+}
+
+console.log("Lettre la plus fréquente :", mostFrequent);
+
+
+let uniqueLetters = Object.keys(freq).length;
+console.log("Nombre de lettres différentes :", uniqueLetters); //pour compter le nombre de lettres differentes 
+
+let result = {
+  decompressed: decompressed,
+  mostFrequent: mostFrequent,
+  uniqueLetters: uniqueLetters
+};
+
+console.log("Résultat final :", result); // pour afficher le resultat a la main 

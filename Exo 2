@@ -1,0 +1,29 @@
+const players = ["Alice", "Bob", "Charlie", "David", "Eve", "Frank"];
+
+function generateMatches(players) { 
+ 
+  const shuffled = [...players];
+
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]]; // melange fisher-yates
+  }
+
+  const matches = [];
+
+  const hasOdd = shuffled.length % 2 !== 0;
+  const limit = hasOdd ? shuffled.length - 1 : shuffled.length; // si le nombre est impair le joueur est exempt a la fin
+
+  for (let i = 0; i < limit; i += 2) {
+    matches.push([shuffled[i], shuffled[i + 1]]); //pour former les paires 
+  }
+
+  if (hasOdd) {
+    matches.push({ exempt: shuffled[shuffled.length - 1] }); // pour ajouter le joueur exempt si besoin 
+  }
+
+  return matches;
+}
+
+
+console.log(generateMatches(players)); //pour afficher la liste qui change a chaque fois 
